@@ -1,0 +1,6 @@
+{
+  "name": "Monev TKA SMAN 3 Bombana",
+  "description": "Aplikasi Sistem Monev TKA Pintar untuk Bapak Kepala Sekolah Yakob Simson Barthimeus, S.Pd., M.Pd., MM pada SMAN 03 Bombana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

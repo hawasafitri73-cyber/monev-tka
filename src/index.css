@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+/* Print-specific style layout overrides and F4 (Folio) paper configuration */
+@media print {
+  @page {
+    size: 215mm 330mm; /* Exact F4/Folio official size */
+    margin: 15mm 15mm 15mm 15mm; /* 1.5cm normal printing padding bounds */
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Hide interactive areas */
+  .no-print {
+    display: none !important;
+  }
+  
+  /* Force each screen page F4 container to occupy exactly one print-level sheet */
+  .print-page {
+    width: 185mm !important; /* 215mm minus 30mm margins */
+    height: 300mm !important; /* 330mm minus 30mm margins */
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-page:last-child {
+    page-break-after: avoid !important;
+  }
+  
+  /* Avoid page breaks inside tables and keep text black */
+  tr {
+    page-break-inside: avoid !important;
+  }
+  
+  h1, h2, h3, h4, h5, p, td, th {
+    color: #000000 !important;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  th, td {
+    border: 1px solid #000000 !important;
+    padding: 4px 8px !important;
+  }
+}
+
+/* Screen layout simulation showing high fidelity F4 pages stacked in column */
+@media screen {
+  .print-page-wrapper {
+    background-color: #334155 !important; /* Slate-700 background to pop-out the white printed sheets */
+  }
+
+  .print-page {
+    width: 215mm;
+    height: 330mm;
+    background-color: #ffffff;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.25), 0 8px 10px -6px rgb(0 0 0 / 0.25);
+    border: 1px solid #cbd5e1;
+    padding: 16mm 14mm 12mm 14mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .print-page:hover {
+    transform: translateY(-2px);
+  }
+}
